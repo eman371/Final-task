@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير عن لغة CSS</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+        :root {
+            --bg-color: #f4f7fb;
+            --surface-color: #ffffff;
+            --surface-alt: #f0f5ff;
+            --text-color: #1e293b;
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --accent-color: #0ea5e9;
+            --border-color: #e2e8f0;
+            --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+            --radius: 14px;
+        }
+
+        body.dark-theme {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --surface-alt: #273549;
+            --text-color: #f1f5f9;
+            --primary-color: #3b82f6;
+            --primary-hover: #60a5fa;
+            --accent-color: #38bdf8;
+            --border-color: #334155;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.85;
+            font-size: 16px;
+            padding: 28px 16px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* رأس التقرير وبطاقة بيانات الطالبة */
+        .report-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: #ffffff;
+            padding: 32px 28px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .report-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .student-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 28px;
+            background-color: rgba(255, 255, 255, 0.14);
+            padding: 14px 18px;
+            border-radius: 10px;
+            font-size: 0.98rem;
+        }
+
+        /* شريط الأدوات التفاعلية */
+        .controls-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 18px 22px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .controls-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.25s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--surface-alt);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .welcome-box {
+            margin-top: 14px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            background-color: var(--surface-alt);
+            border-right: 4px solid var(--primary-color);
+            color: var(--text-color);
+            font-weight: 600;
+            display: none;
+        }
+
+        .welcome-box.show {
+            display: block;
+        }
+
+        /* بطاقات الأقسام */
+        .card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 26px 28px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card h2 {
+            font-size: 1.45rem;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            color: var(--text-color);
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .card h3:first-of-type {
+            margin-top: 6px;
+        }
+
+        .card p {
+            color: var(--text-color);
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        /* القوائم */
+        ul {
+            padding-right: 22px;
+            margin-bottom: 14px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        /* الصورة التوضيحية */
+        .image-box {
+            margin: 16px 0 20px;
+            text-align: center;
+            background-color: var(--surface-alt);
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .image-box svg {
+            max-width: 100%;
+            width: 420px;
+            height: auto;
+            border-radius: 10px;
+            display: inline-block;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.14);
+        }
+
+        /* الجدول */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin: 14px 0 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 460px;
+        }
+
+        th, td {
+            padding: 13px 16px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        tr:nth-child(even) td {
+            background-color: var(--surface-alt);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* الروابط */
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* إخفاء قسم اختياري */
+        .is-hidden {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 16px 10px;
+                font-size: 15px;
+            }
+
+            .report-header {
+                padding: 24px 18px;
+            }
+
+            .report-header h1 {
+                font-size: 1.55rem;
+            }
+
+            .card {
+                padding: 20px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header class="report-header">
+            <h1>تقرير عن لغة CSS</h1>
+            <div class="student-meta">
+                <p><strong>إعداد الطالبة:</strong> إيمان اليماني مصطفى اليماني علام</p>
+                <p><strong>الرقم الجامعي:</strong> 2502331</p>
+            </div>
+        </header>
+
+        <section class="controls-card" aria-label="أدوات التفاعل">
+            <div class="controls-buttons">
+                <button type="button" id="welcomeBtn" class="btn btn-primary">
+                    عرض رسالة الترحيب
+                </button>
+                <button type="button" id="themeBtn" class="btn btn-secondary">
+                    الوضع الليلي 🌙
+                </button>
+                <button type="button" id="toggleReferencesBtn" class="btn btn-secondary">
+                    إخفاء قسم المراجع
+                </button>
+            </div>
+            <div id="welcomeMessage" class="welcome-box" role="status" aria-live="polite">
+                أهلاً بك في تقرير لغة CSS المُعدّ بواسطة الطالبة إيمان اليماني مصطفى اليماني علام (الرقم الجامعي: 2502331). نتمنى لك قراءة ممتعة ومفيدة!
+            </div>
+        </section>
+
+        <main>
+            <section class="card">
+                <h2>المقدمة</h2>
+                <p>
+                    أصبحت مواقع الإنترنت جزءًا مهمًا من حياتنا اليومية،
+                    ونستخدمها في الدراسة والعمل والبحث عن المعلومات.
+                    وعند الدخول إلى أي موقع نلاحظ وجود ألوان وخطوط
+                    وأشكال مختلفة تجعل الموقع منظمًا وسهل الاستخدام.
+                    ومن اللغات التي تساعد في تصميم شكل المواقع لغة CSS.
+                </p>
+            </section>
+
+            <section class="card">
+                <h2>عرض الموضوع</h2>
+
+                <h3>ما هي لغة CSS؟</h3>
+                <p>
+                    CSS هي اختصار لعبارة Cascading Style Sheets،
+                    وهي لغة تُستخدم لتنسيق صفحات الويب والتحكم في شكلها.
+                    وتعمل مع لغة HTML، حيث تهتم HTML بمحتوى الصفحة،
+                    بينما تهتم CSS بمظهر هذا المحتوى.
+                </p>
+
+                <h3>أهم استخدامات CSS</h3>
+                <ul>
+                    <li>تغيير ألوان النصوص والخلفيات.</li>
+                    <li>تحديد نوع الخط وحجمه.</li>
+                    <li>تنظيم الصور والعناوين والفقرات.</li>
+                    <li>تنسيق الأزرار والقوائم والروابط.</li>
+                    <li>جعل الموقع مناسبًا لشاشات الهاتف والكمبيوتر.</li>
+                </ul>
+
+                <h3>صورة توضيحية عن CSS</h3>
+                <div class="image-box">
+                    <svg viewBox="0 0 420 220" role="img" aria-label="رسم توضيحي يعبر عن لغة CSS وتنسيق صفحات الويب">
+                        <defs>
+                            <linearGradient id="cssGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#2563eb" />
+                                <stop offset="100%" stop-color="#0ea5e9" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- خلفية اللوحة -->
+                        <rect x="0" y="0" width="420" height="220" rx="12" fill="url(#cssGrad)" />
+
+                        <!-- نافذة المتصفح -->
+                        <rect x="24" y="22" width="372" height="176" rx="10" fill="#ffffff" />
+                        <rect x="24" y="22" width="372" height="30" rx="10" fill="#e2e8f0" />
+                        <circle cx="42" cy="37" r="5" fill="#ef4444" />
+                        <circle cx="58" cy="37" r="5" fill="#f59e0b" />
+                        <circle cx="74" cy="37" r="5" fill="#22c55e" />
+                        <text x="210" y="42" text-anchor="middle" font-family="Cairo, sans-serif" font-size="12" font-weight="700" fill="#334155">
+                            تنسيق الواجهة باستخدام CSS3
+                        </text>
+
+                        <!-- بطاقة تنسيق داخل الصفحة -->
+                        <rect x="44" y="68" width="165" height="112" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+                        <rect x="58" y="82" width="90" height="10" rx="5" fill="#2563eb" />
+                        <rect x="58" y="102" width="135" height="7" rx="3.5" fill="#94a3b8" />
+                        <rect x="58" y="116" width="115" height="7" rx="3.5" fill="#94a3b8" />
+                        <rect x="58" y="138" width="76" height="24" rx="6" fill="#0ea5e9" />
+                        <text x="96" y="154" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11" font-weight="700" fill="#ffffff">
+                            Style
+                        </text>
+
+                        <!-- لوحة خصائص CSS -->
+                        <rect x="226" y="68" width="150" height="112" rx="8" fill="#0f172a" />
+                        <text x="301" y="92" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#38bdf8">
+                            .card {
+                        </text>
+                        <text x="301" y="114" text-anchor="middle" font-family="monospace" font-size="12" fill="#e2e8f0">
+                            color: #2563eb;
+                        </text>
+                        <text x="301" y="134" text-anchor="middle" font-family="monospace" font-size="12" fill="#e2e8f0">
+                            radius: 14px;
+                        </text>
+                        <text x="301" y="156" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#38bdf8">
+                            }
+                        </text>
+                    </svg>
+                </div>
+
+                <h3>أهمية CSS في المواقع التعليمية</h3>
+                <p>
+                    تساعد CSS في جعل المواقع التعليمية أكثر تنظيمًا
+                    وسهولة في الاستخدام، حيث يمكن من خلالها تنسيق
+                    الدروس والعناوين وتوضيح المعلومات المهمة.
+                    كما تساعد في ترتيب القوائم والأزرار حتى يستطيع
+                    الطالب الوصول إلى المحتوى بسهولة.
+                </p>
+
+                <h3>مقارنة بين HTML و CSS</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>وجه المقارنة</th>
+                            <th>HTML</th>
+                            <th>CSS</th>
+                        </tr>
+                        <tr>
+                            <td>الوظيفة</td>
+                            <td>إنشاء محتوى الصفحة</td>
+                            <td>تنسيق شكل الصفحة</td>
+                        </tr>
+                        <tr>
+                            <td>الاستخدام</td>
+                            <td>إضافة العناوين والصور والفقرات</td>
+                            <td>تغيير الألوان والخطوط والتصميم</td>
+                        </tr>
+                        <tr>
+                            <td>الهدف</td>
+                            <td>بناء هيكل الموقع</td>
+                            <td>تحسين مظهر الموقع</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>مميزات لغة CSS</h3>
+                <ul>
+                    <li>تجعل شكل الموقع أكثر جمالًا وتنظيمًا.</li>
+                    <li>توفر الوقت عند تعديل تصميم الصفحات.</li>
+                    <li>تساعد على توحيد شكل صفحات الموقع.</li>
+                    <li>تجعل الموقع مناسبًا لمختلف الأجهزة.</li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>الخاتمة</h2>
+                <p>
+                    في النهاية، تعتبر لغة CSS من اللغات المهمة
+                    في تصميم مواقع الإنترنت، لأنها تساعد على تحسين
+                    شكل الصفحات وجعلها أكثر ترتيبًا وسهولة في الاستخدام.
+                    كما أنها تكمل عمل HTML، وتعلمها يعتبر خطوة مهمة
+                    لكل شخص يريد تعلم تصميم مواقع الويب.
+                </p>
+            </section>
+
+            <section id="referencesSection" class="card">
+                <h2>المراجع</h2>
+                <ul>
+                    <li>
+                        <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener noreferrer">
+                            MDN Web Docs - CSS
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">
+                            W3Schools - CSS Tutorial
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const welcomeBtn = document.getElementById("welcomeBtn");
+            const welcomeMessage = document.getElementById("welcomeMessage");
+            const themeBtn = document.getElementById("themeBtn");
+            const toggleReferencesBtn = document.getElementById("toggleReferencesBtn");
+            const referencesSection = document.getElementById("referencesSection");
+
+            welcomeBtn.addEventListener("click", () => {
+                welcomeMessage.classList.toggle("show");
+            });
+
+            themeBtn.addEventListener("click", () => {
+                document.body.classList.toggle("dark-theme");
+                const isDark = document.body.classList.contains("dark-theme");
+                themeBtn.textContent = isDark ? "الوضع النهاري ☀️" : "الوضع الليلي 🌙";
+            });
+
+            toggleReferencesBtn.addEventListener("click", () => {
+                referencesSection.classList.toggle("is-hidden");
+                const isHidden = referencesSection.classList.contains("is-hidden");
+                toggleReferencesBtn.textContent = isHidden
+                    ? "إظهار قسم المراجع"
+                    : "إخفاء قسم المراجع";
+            });
+        });
+    </script>
+</body>
+
+</html>
